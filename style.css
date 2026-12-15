@@ -1,0 +1,200 @@
+/* ---------- Tokens ---------- */
+:root {
+  --bg: #ffffff;
+  --text: #1d1d1f;
+  --muted: #5f6368;
+  --accent: #1f5fa8;
+  --accent-hover: #0f3f78;
+  --line: #e7e7e7;
+  --featured-bg: #fbf8ef;
+  --featured-line: #efe6c8;
+  --tag-bg: #f1f3f6;
+  --tag-text: #44505e;
+  --radius: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15171a;
+    --text: #e6e6e6;
+    --muted: #9aa0a6;
+    --accent: #7fb0ec;
+    --accent-hover: #a9cbf5;
+    --line: #2a2d31;
+    --featured-bg: #1d1f22;
+    --featured-line: #33302a;
+    --tag-bg: #24272b;
+    --tag-text: #b8c0ca;
+  }
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Lato", -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 15.5px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+a:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 2px; }
+
+p { margin: 0 0 0.8em; }
+
+.page {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 56px 20px 40px;
+}
+
+h1 {
+  font-size: 2.3rem;
+  font-weight: 400;
+  margin: 0 0 4px;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: 1.45rem;
+  font-weight: 400;
+  margin: 0 0 16px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 4px;
+  line-height: 1.4;
+}
+
+section { margin-top: 48px; }
+
+/* ---------- Intro ---------- */
+.intro {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+}
+.intro-text { flex: 1; }
+.tagline {
+  color: var(--muted);
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  margin-bottom: 16px;
+}
+.links { margin-top: 14px; }
+
+.intro-photo img {
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- News / timeline ---------- */
+.news, .timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.news li, .timeline li {
+  display: flex;
+  gap: 16px;
+  padding: 3px 0;
+}
+.date {
+  flex: 0 0 96px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Project items ---------- */
+.section-note { color: var(--muted); margin-bottom: 20px; }
+
+.hl {
+  background: var(--featured-bg);
+  border: 1px solid var(--featured-line);
+  border-radius: 4px;
+  padding: 0 4px;
+}
+
+.item {
+  display: flex;
+  gap: 24px;
+  padding: 18px;
+  margin: 0 -18px 8px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+}
+.item.featured {
+  background: var(--featured-bg);
+  border-color: var(--featured-line);
+}
+
+.thumb {
+  flex: 0 0 190px;
+  align-self: flex-start; /* keep 4:3 instead of stretching to the text height */
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--tag-bg);
+}
+.thumb img, .thumb video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+.item:hover .thumb img,
+.item:hover .thumb video { transform: scale(1.03); }
+
+.body { flex: 1; min-width: 0; }
+.body > p:last-child { margin-bottom: 0; }
+
+.meta { margin: 0; color: var(--text); }
+.actions { margin: 6px 0 8px; }
+
+.tags { margin: 6px 0 2px; display: flex; flex-wrap: wrap; gap: 6px; }
+.tags span {
+  font-size: 0.78rem;
+  background: var(--tag-bg);
+  color: var(--tag-text);
+  padding: 1px 9px;
+  border-radius: 999px;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  margin-top: 64px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: right;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  .page { padding: 32px 16px; }
+  .intro { flex-direction: column-reverse; text-align: center; gap: 20px; }
+  .intro-photo img { width: 150px; height: 150px; }
+  .item { flex-direction: column; gap: 14px; margin: 0 0 8px; padding: 14px; }
+  .thumb { flex-basis: auto; width: 100%; }
+  .date { flex-basis: 80px; }
+}

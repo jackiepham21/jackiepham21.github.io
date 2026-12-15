@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jackie Pham</title>
+  <meta name="description" content="Jackie Pham (Pham Khac Nam, 范克南): M.S. student at Tamkang University working on physical AI: robot learning with vision-language-action models, deployed on edge hardware.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+
+  <!-- ============ HEADER ============ -->
+  <header class="intro">
+    <div class="intro-text">
+      <h1>Jackie Pham</h1>
+      <p class="tagline">Pham Khac Nam · 范克南</p>
+      <p>
+        I am an M.S. student in Computer Science and Information Engineering at
+        <a href="https://www.tku.edu.tw/">Tamkang University</a>, in the Computer Vision
+        and Machine Learning Lab. I work on physical AI: teaching robot arms new skills
+        from human demonstrations with vision-language-action models, and running them
+        on edge hardware such as NVIDIA Jetson Thor.
+      </p>
+      <p>
+        Before graduate school I was an IT MES engineer at USI, keeping factory production
+        systems running. I am looking for full-time roles in AI robotics and AI engineering
+        in Taiwan from July 2027.
+      </p>
+      <p class="links">
+        <a href="mailto:phamkhacnam2001@gmail.com">Email</a> /
+        <a href="files/CV.pdf">CV</a> /
+        <a href="https://github.com/jackiepham21">GitHub</a> /
+        <a href="https://www.linkedin.com/in/jackiepham21/">LinkedIn</a>
+      </p>
+    </div>
+    <div class="intro-photo">
+      <img src="images/profile.jpg" alt="Photo of Jackie Pham">
+    </div>
+  </header>
+
+  <!-- ============ NEWS ============ -->
+  <section>
+    <h2>News</h2>
+    <ul class="news">
+      <li><span class="date">Dec 2026</span><span>TomatoBot won the <span class="hl">Best Potential Award</span> at the 2026 Taiwan Robotics Challenge (Taiwan Robotics Conference, NVIDIA Physical AI track).</span></li>
+      <li><span class="date">Dec 2026</span><span>Started building a digital twin of TomatoBot in Isaac Sim / Isaac Lab.</span></li>
+      <li><span class="date">Nov 2026</span><span>Adian won an <span class="hl">Honorable Mention</span> at the 2026 Hotai AI Hackathon (finalist out of 554 teams).</span></li>
+      <li><span class="date">Fall 2026</span><span>Received the Chinese Rotary Scholarship (2026 – 2027) and the TKU Graduate Scholarship.</span></li>
+    </ul>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section id="projects">
+    <h2>Projects</h2>
+
+    <!-- Copy one <article> block per project. Add class="featured" to highlight. -->
+    <article class="item featured">
+      <div class="thumb">
+        <video src="images/tomatobot.mp4" poster="images/tomatobot.jpg" autoplay muted loop playsinline></video>
+      </div>
+      <div class="body">
+        <h3>TomatoBot: Tomato-Harvesting Robot with a Vision-Language-Action Policy</h3>
+        <p class="meta"><strong>Pham Khac Nam</strong> (team lead) and two teammates</p>
+        <p class="meta"><em>2026 Taiwan Robotics Challenge</em>, Best Potential Award</p>
+        <p class="tags"><span>VLA</span><span>Imitation Learning</span><span>Edge AI</span><span>Manipulation</span></p>
+        <p>
+          A 6-DoF SO-101 arm that picks cherry tomatoes off the vine and drops them in a basket.
+          We recorded ~200 teleoperated demonstrations, fine-tuned NVIDIA GR00T N1.7 (compared
+          with SmolVLA and ACT), fixed failure cases with HG-DAgger human corrections, and ran
+          the policy on NVIDIA Jetson Thor. Final model on real tomatoes: 82% harvested, none bruised.
+        </p>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="thumb">
+        <img src="images/tomato_sim.jpg" alt="TomatoBot cell rebuilt in Isaac Sim">
+      </div>
+      <div class="body">
+        <h3>TomatoBot Digital Twin in Isaac Sim</h3>
+        <p class="meta"><strong>Pham Khac Nam</strong></p>
+        <p class="meta"><em>In progress</em>, 2026</p>
+        <p class="tags"><span>Simulation</span><span>Isaac Sim</span><span>Isaac Lab</span></p>
+        <p>
+          The real robot cell rebuilt in Isaac Sim 6 / Isaac Lab 3, with the scene and cameras
+          fitted from real images and tomato stems that can break. Replaying real demonstrations
+          in simulation reproduces 10 of 12 picks. Next step: run the trained policy in simulation.
+        </p>
+      </div>
+    </article>
+
+    <article class="item featured">
+      <div class="thumb">
+        <img src="images/adian.jpg" alt="Team Autonomind receiving the Honorable Mention at the Hotai AI Hackathon">
+      </div>
+      <div class="body">
+        <h3>Adian: Voice LLM Advisor for EV Buyers</h3>
+        <p class="meta"><strong>Pham Khac Nam</strong> and team Autonomind</p>
+        <p class="meta"><em>2026 Hotai AI Hackathon</em>, Honorable Mention (finalist out of 554 teams)</p>
+        <p class="tags"><span>LLM</span><span>RAG</span><span>Speech</span></p>
+        <p>
+          A voice assistant that answers questions about the Toyota bZ4X in Taiwanese Mandarin.
+          I owned the solution design and the demo: a local Gemma 4 (26B) model behind FastAPI,
+          retrieval over official sources with a guard against invented numbers (24/24 in-scope
+          answers correct), and speech in and out with Breeze-ASR-25 and BreezyVoice.
+        </p>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="thumb">
+        <img src="images/placeholder.svg" alt="Organelle segmentation">
+      </div>
+      <div class="body">
+        <h3>Organelle Instance Segmentation</h3>
+        <p class="meta"><strong>Pham Khac Nam</strong></p>
+        <p class="meta"><em>M.S. thesis</em>, in progress</p>
+        <p class="tags"><span>Segmentation</span><span>Microscopy</span></p>
+        <p>
+          Deep-learning instance segmentation of organelles in microscopy images,
+          benchmarking Detectron2 Mask R-CNN against the SAM 3 foundation model.
+        </p>
+      </div>
+    </article>
+
+    <article class="item">
+      <div class="thumb">
+        <img src="images/pick_place.jpg" alt="Robot arm sorting tomatoes into boxes">
+      </div>
+      <div class="body">
+        <h3>Vision-Guided Pick-and-Place and Feeding Assistant</h3>
+        <p class="meta"><strong>Pham Khac Nam</strong></p>
+        <p class="meta"><em>Lab projects</em>, 2025 – 2026</p>
+        <p class="tags"><span>Object Detection</span><span>Calibration</span><span>Inverse Kinematics</span></p>
+        <p>
+          Earlier robot-arm projects: YOLO detection, camera-to-robot calibration, inverse
+          kinematics and visual servoing for sorting objects and for an assistive feeding prototype.
+        </p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ EXPERIENCE & EDUCATION ============ -->
+  <section>
+    <h2>Experience &amp; Education</h2>
+    <ul class="timeline">
+      <li><span class="date">2025 – now</span><span><strong>M.S., Computer Science &amp; Information Engineering</strong>, Tamkang University, Taiwan (English-taught)</span></li>
+      <li><span class="date">2024 – 2025</span><span><strong>IT MES Engineer</strong>, Universal Scientific Industrial (USI), Haiphong, Vietnam</span></li>
+      <li><span class="date">2019 – 2024</span><span><strong>B.S., Computer Science</strong>, National Economics University, Vietnam</span></li>
+    </ul>
+  </section>
+
+  <footer>
+    Design inspired by <a href="https://jonbarron.info/">Jon Barron</a>'s website.
+  </footer>
+
+</main>
+</body>
+</html>
